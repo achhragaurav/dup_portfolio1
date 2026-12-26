@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="1200" height="900" font-family="Arial, Helvetica, sans-serif">
+<title>Meridian M1 wireless speaker</title>
+<desc>A graphite portable speaker floating beside a color selector and bag controls.</desc>
+<defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" stitchTiles="stitch" seed="4"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="25"/></filter>
+  <filter id="contact" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+  <clipPath id="frame"><rect width="1040" height="684" rx="4"/></clipPath>
+  <linearGradient id="field" x2="1" y2="0.6"><stop offset="0" stop-color="#696866"/><stop offset="0.5" stop-color="#494847"/><stop offset="1" stop-color="#333334"/></linearGradient>
+  <radialGradient id="studio" cx=".77" cy=".36" r=".79"><stop stop-color="#a09c96"/><stop offset=".53" stop-color="#474746"/><stop offset="1" stop-color="#1e1e1f"/></radialGradient>
+  <linearGradient id="metal" x2="1" y2="0"><stop offset="0" stop-color="#131314"/><stop offset="0.017" stop-color="#787777"/><stop offset="0.051" stop-color="#2b2b2e"/><stop offset="0.21" stop-color="#09090a"/><stop offset="0.51" stop-color="#242225"/><stop offset="0.8" stop-color="#91918f"/><stop offset="0.91" stop-color="#3b3b3d"/><stop offset="0.99" stop-color="#dedbd8"/><stop offset="1" stop-color="#535358"/></linearGradient>
+  <linearGradient id="lip" x2="1" y2="0.24"><stop offset="0" stop-color="#19191a"/><stop offset="0.2" stop-color="#6b6865"/><stop offset="0.4" stop-color="#efede8"/><stop offset="0.6" stop-color="#696969"/><stop offset="0.8" stop-color="#464547"/><stop offset="1" stop-color="#ceccca"/></linearGradient>
+  <linearGradient id="face" x2="0.92" y2="0.2"><stop offset="0" stop-color="#656464"/><stop offset="0.333" stop-color="#343337"/><stop offset="0.667" stop-color="#2c2a2c"/><stop offset="1" stop-color="#565657"/></linearGradient>
+  <linearGradient id="body" x2="1" y2="0"><stop offset="0" stop-color="#4c4b4c"/><stop offset="0.1" stop-color="#29282a"/><stop offset="0.27" stop-color="#151417"/><stop offset="0.43" stop-color="#303033"/><stop offset="0.73" stop-color="#626164"/><stop offset="0.84" stop-color="#7d7c7b"/><stop offset="0.95" stop-color="#444448"/><stop offset="1" stop-color="#1c1c1e"/></linearGradient>
+  <linearGradient id="haze" x2="0" y2="1"><stop offset="0" stop-color="#0a0a0c" stop-opacity="0.1"/><stop offset="0.4" stop-color="#0b0b0d" stop-opacity="0"/><stop offset="0.84" stop-color="#0c0b0e" stop-opacity="0.4"/><stop offset="1" stop-color="#0c0c0d" stop-opacity="0.96"/></linearGradient>
+  <pattern id="mesh" width="7" height="8" patternUnits="userSpaceOnUse">
+    <path d="M1.7 1.5h.1m3.4 4h.1" stroke="#dedddc" stroke-opacity=".52" stroke-width="3.1" stroke-linecap="round"/>
+    <path d="M1.7 2.3h.1m3.4 4h.1" stroke="#080808" stroke-width="3.35" stroke-linecap="round"/>
+  </pattern>
+  <path id="shell" d="M-182 0a182 43 0 0 0 364 0v320C182 387-182 387-182 320Z"/>
+  <path id="base" d="M-182 317C-182 381 182 381 182 317V347C182 413-182 413-182 347Z"/>
+  <path id="cap" d="M-182 0a182 43 0 0 0 364 0V23a182 43 0 0 1-364 0Z"/>
+  <path id="mark" d="M0-4V6M5-11V5M10-15V9M15-9V15M20-6V8M25-10V4M30-15V9M35-9V13M40-2V5" fill="none" stroke-linecap="round" stroke-width="2.6"/>
+</defs>
+<rect width="1200" height="900" fill="url(#field)"/>
+
+<rect width="1200" height="900" opacity=".2" filter="url(#grain)" style="mix-blend-mode:soft-light"/>
+<g transform="translate(80 108)">
+  <rect x="4" y="25" width="1032" height="680" rx="4" fill="#140c06" opacity=".22" filter="url(#shadow)"/>
+  <rect y="3" width="1040" height="684" rx="4" fill="#1c1109" opacity=".13" filter="url(#contact)"/>
+  <g clip-path="url(#frame)">
+    <rect width="1040" height="684" fill="url(#studio)"/>
+    <ellipse cx="684" cy="597" rx="224" ry="23" opacity=".82" filter="url(#shadow)"/>
+    <g transform="translate(774 172) rotate(13)">
+      <use xlink:href="#base" y="4" transform="scale(.944 1)" fill="#0a0a0c"/>
+      <use xlink:href="#base" fill="url(#metal)" stroke="#111114" stroke-width="1.5"/>
+      <use xlink:href="#shell" fill="url(#body)"/>
+      <use xlink:href="#shell" fill="url(#mesh)"/>
+      <use xlink:href="#shell" fill="url(#haze)"/>
+      <use xlink:href="#cap" y="5" fill="#111114"/>
+      <use xlink:href="#cap" fill="url(#metal)" stroke="#1a1919"/>
+      <ellipse rx="182" ry="43" fill="url(#lip)"/>
+      <ellipse rx="179" ry="41" fill="#151417"/>
+      <ellipse rx="176" ry="40" cy="1.6" fill="url(#face)"/>
+      <ellipse rx="171" ry="37" cy=".5" fill="none" stroke="url(#lip)" opacity=".68"/>
+      <g transform="scale(1 .36)">
+        <path d="M-11-15L16 0-11 15Z" fill="#eeeae5"/>
+        <path d="M-95 0h25M70 0h25M82.5-12v24" stroke="#c7c6c4" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <circle cy="52" r="2.6" fill="#ebf1fc"/>
+      <g transform="translate(-40 205)">
+        <rect width="80" height="59" rx="9" y="3" fill="#0a0a0a" filter="url(#contact)"/>
+        <rect width="80" height="59" rx="9" fill="url(#face)" stroke="url(#lip)" stroke-width="1.4"/>
+        <use xlink:href="#mark" x="20" y="30" stroke="#d8d3c6"/>
+      </g>
+    </g>
+    <rect width="1040" height="684" filter="url(#grain)" opacity=".27" style="mix-blend-mode:overlay"/>
+    <g fill="#fcfaf7">
+      <use xlink:href="#mark" x="44" y="51" stroke="#fcfaf7"/>
+      <text x="99" y="59" font-size="24" letter-spacing="-1">Meridian</text>
+      <g font-size="15">
+        <text x="414" y="57">Speakers</text><text x="526" y="57">Headphones</text><text x="663" y="57">Support</text>
+        <text x="949" y="57">Bag (0)</text>
+      </g>
+      <path d="M922 47h15l2 15h-19Zm4 1v-3a3.5 3.5 0 1 1 7 0v3" stroke="#fcfaf7" stroke-width="1.4" fill="none"/>
+      <path d="M42 95H998" stroke="#fcfaf7" opacity=".25"/>
+      <text x="47" y="208" font-size="13" letter-spacing="2.3">WIRELESS SPEAKER</text>
+      <text x="40" y="301" font-size="82" letter-spacing="-4">Meridian M1</text>
+      <text x="47" y="352" font-size="23" letter-spacing="-.5" fill="#ebe7e1">Room-filling sound in a compact form.</text>
+      <g transform="translate(65 419)">
+        <circle r="20" fill="none" stroke="#fff" stroke-width="1.5"/>
+        <circle r="15" fill="#151519"/>
+        <circle cx="49" r="15" fill="#c7beac"/>
+        <circle cx="98" r="15" fill="#906e59"/>
+        <text x="136" y="6" font-size="17">Graphite</text>
+      </g>
+      <rect x="44" y="482" width="257" height="60" rx="30" fill="#f3eee6"/>
+      <text x="72" y="519" font-size="20" fill="#161617">Add to bag</text>
+      <text x="224" y="519" font-size="20" fill="#161617">$399</text>
+      <text x="47" y="640" font-size="14">01</text>
+      <path d="M80 634h138" stroke="#fcfaf7" opacity=".4"/><path d="M80 634h35" stroke="#fcfaf7" stroke-width="2"/>
+      <text x="235" y="640" font-size="14">04</text>
+      <g fill="none" stroke="#fcfaf7" stroke-width="1.4">
+        <circle cx="920" cy="628" r="23"/><circle cx="975" cy="628" r="23"/>
+        <path d="M929 628h-18l7 7m-7-7 7-7M966 628h18l-7 7m7-7-7-7"/>
+      </g>
+    </g>
+  </g>
+</g>
+</svg>

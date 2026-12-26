@@ -1,0 +1,32 @@
+{
+  "hero": {
+    "file": "muse.webp",
+    "fallback": "muse.svg",
+    "alt": "A marble head looking up, wearing bright orange headphones."
+  },
+  "orvel": {
+    "file": null,
+    "fallback": "orvel.svg",
+    "alt": "Orvel’s architectural portfolio with a sunlit concrete facade."
+  },
+  "forma": {
+    "file": null,
+    "fallback": "forma.svg",
+    "alt": "An art-led website for Forma creative studio."
+  },
+  "samay": {
+    "file": null,
+    "fallback": "samay.svg",
+    "alt": "Time tracking screens from the Samay mobile app."
+  },
+  "meridian": {
+    "file": null,
+    "fallback": "meridian.svg",
+    "alt": "A product shopping experience for Meridian audio."
+  },
+  "aveline": {
+    "file": null,
+    "fallback": "aveline.svg",
+    "alt": "The Aveline Dental clinic website and appointment experience."
+  }
+}

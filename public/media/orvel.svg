@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="1200" height="900" font-family="Arial, Helvetica, sans-serif">
+<title>Orvel architectural practice</title>
+<desc>An editorial home page featuring the sunlit concrete facade of a Mediterranean home.</desc>
+<defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" stitchTiles="stitch" seed="4"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="25"/></filter>
+  <filter id="contact" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+  <clipPath id="frame"><rect width="1040" height="684" rx="4"/></clipPath>
+  <linearGradient id="back" x2="0.76" y2="1"><stop offset="0" stop-color="#eae5dd"/><stop offset="1" stop-color="#cfc3b2"/></linearGradient>
+  <linearGradient id="sky" x2="0.18" y2="0.85"><stop offset="0" stop-color="#455968"/><stop offset="0.5" stop-color="#8599a0"/><stop offset="1" stop-color="#d9c7af"/></linearGradient>
+  <linearGradient id="stone" x2="0.9" y2="0.32"><stop offset="0" stop-color="#c59e76"/><stop offset="0.5" stop-color="#e2c299"/><stop offset="1" stop-color="#f6e0bb"/></linearGradient>
+  <linearGradient id="side" x2="1" y2="0.2"><stop offset="0" stop-color="#98785c"/><stop offset="0.5" stop-color="#695544"/><stop offset="1" stop-color="#53453b"/></linearGradient>
+  <linearGradient id="soffit" x2="0.13" y2="1"><stop offset="0" stop-color="#161412"/><stop offset="0.5" stop-color="#241c17"/><stop offset="1" stop-color="#3e2c1f"/></linearGradient>
+  <linearGradient id="glass" x2="0.94" y2="1"><stop offset="0" stop-color="#252827"/><stop offset="0.5" stop-color="#505350"/><stop offset="1" stop-color="#9e917a"/></linearGradient>
+  <linearGradient id="timber" x2="0.94" y2="0.52"><stop offset="0" stop-color="#2a1d15"/><stop offset="0.5" stop-color="#835035"/><stop offset="1" stop-color="#bb7e45"/></linearGradient>
+  <linearGradient id="shade" x2="0" y2="1"><stop offset="0" stop-color="#120c06" stop-opacity="0"/><stop offset="1" stop-color="#120c06" stop-opacity="0.74"/></linearGradient>
+  <linearGradient id="shadowEdge" x2="0" y2="1"><stop offset="0.35" stop-color="#100c07"/><stop offset="1" stop-color="#130d07" stop-opacity="0.67"/></linearGradient>
+  <pattern id="shutters" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="9" height="14" fill="#17130f"/><rect width="2" x="9" height="14" fill="#c18b58" opacity=".6"/></pattern>
+</defs>
+<rect width="1200" height="900" fill="url(#back)"/>
+
+<rect width="1200" height="900" opacity=".2" filter="url(#grain)" style="mix-blend-mode:soft-light"/>
+<g transform="translate(80 108)">
+  <rect x="4" y="25" width="1032" height="680" rx="4" fill="#140c06" opacity=".22" filter="url(#shadow)"/>
+  <rect y="3" width="1040" height="684" rx="4" fill="#1c1109" opacity=".13" filter="url(#contact)"/>
+  <g clip-path="url(#frame)">
+    <rect width="1040" height="684" fill="url(#sky)"/>
+    <path d="M0 466Q124 431 182 447T408 403V684H0Z" fill="#6e6252" opacity=".23" filter="url(#shadow)"/>
+    <!-- Inset oak screen and glazing behind the cantilever -->
+    <path d="M175 485L752 281L1040 323V684H175Z" fill="#1d1a16"/>
+    <path d="M205 455L698 275V684H205Z" fill="url(#timber)"/>
+    <path d="M205 455L698 275V684H205Z" fill="url(#shutters)"/>
+    <path d="M173 502L736 310V451L175 620Z" fill="url(#shadowEdge)"/>
+    <path d="M825 311H1040V684H825Z" fill="url(#glass)"/>
+    <path d="M831 383L1040 438V540L831 577Z" fill="#617279" opacity=".52"/>
+    <path d="M860 357V684M988 364V684" fill="none" stroke="#151512" stroke-width="12"/>
+    <path d="M831 376L1040 449V532L831 472Z" fill="#1a1715" opacity=".82"/>
+    <path d="M645 309L770 241L827 303V684H645Z" fill="url(#side)"/>
+    <path d="M645 309L754 290V684H645Z" fill="url(#stone)"/>
+    <path d="M643 523L755 504L829 522M643 536L755 516L829 534M729 333V683" stroke="#3b2d1c" stroke-width="1" opacity=".34" fill="none"/>
+    <path d="M645 309L765 288L827 315V488L754 479L645 594Z" fill="#1c1813" opacity=".6"/>
+    <path d="M752 353V684" stroke="#ece1c4" opacity=".6"/>
+    <!-- Flush travertine panels -->
+    <path d="M93 517L752 286L1040 383V436L794 391L182 566Z" fill="url(#soffit)"/>
+    <path d="M173 521L775 337L1017 393M204 535L785 370L990 404" stroke="#181712" opacity=".62" fill="none"/>
+    <path d="M93 449L752 124V295L93 518Z" fill="url(#stone)"/>
+    <path d="M140.2 425.7L140.2 502M193.5 399.4L193.5 484M254.3 369.5L254.3 463.4M324.1 335L324.1 439.8M405.2 295.1L405.2 412.4M500.5 248L500.5 380.1M614.1 192L614.1 341.7M93 483.5L752 209.5" stroke="#1a1207" stroke-opacity=".37" fill="none" stroke-width=".8"/>
+    <path d="M98.4 454.7h.1M98.4 507.8h.1M134.2 437.7h.1M134.2 495h.1M146.2 432h.1M146.2 490.7h.1M186.8 412.8h.1M186.8 476.3h.1M200.4 406.3h.1M200.4 471.4h.1M246.5 384.4h.1M246.5 454.9h.1M262.1 377h.1M262.1 449.4h.1M315.2 351.8h.1M315.2 430.4h.1M333.2 343.3h.1M333.2 424h.1M394.7 314.1h.1M394.7 402h.1M415.8 304.1h.1M415.8 394.5h.1M488.2 269.7h.1M488.2 368.7h.1M513 257.9h.1M513 359.8h.1M599.4 217h.1M599.4 329h.1M629.3 202.7h.1M629.3 318.3h.1M733.9 153.1h.1M733.9 280.9h.1" stroke="#32241d" stroke-linecap="round" stroke-width="2.3" opacity=".68"/>
+    <path d="M752 124L1040 280V389L752 295Z" fill="url(#side)"/>
+    <path d="M860 182.5L860 330.3M955.3 234.1L955.3 361.4M752 209.5L1040 334.5" stroke="#1a1207" stroke-opacity=".37" fill="none" stroke-width=".8"/>
+    <path d="M765.7 151.6h.1M765.7 279.3h.1M847.8 193.9h.1M847.8 308.3h.1M872.1 206.4h.1M872.1 316.8h.1M944.5 243.8h.1M944.5 342.2h.1M966 254.9h.1M966 349.8h.1M1030.3 288.1h.1M1030.3 372.5h.1" stroke="#32241d" stroke-linecap="round" stroke-width="2.3" opacity=".68"/>
+    <path d="M94 449L752 124V295L93 518" fill="none" stroke="#fff6de" opacity=".55" stroke-width="2"/>
+    <!-- Garden wall -->
+    <path d="M0 602L345 486L434 521V684H0Z" fill="url(#side)"/>
+    <path d="M0 602L345 486V684H0Z" fill="url(#stone)"/>
+    <path d="M0 602L345 486V684M118 563V684M240 522V684M0 661L345 571L434 595" fill="none" stroke="#362d22" opacity=".32"/>
+    <rect width="1040" height="684" filter="url(#grain)" opacity=".56" style="mix-blend-mode:soft-light"/>
+    <rect y="470" width="1040" height="214" fill="url(#shade)"/>
+    <!-- Masthead -->
+    <g fill="#fffaf0">
+      <g font-size="14" font-weight="500">
+        <text x="42" y="51">Architecture &amp; Interiors</text>
+        <text x="605" y="51">Projects</text>
+        <text x="708" y="51">Studio</text>
+        <text x="803" y="51">Journal</text>
+        <text x="928" y="51">Contact</text>
+        <path d="M988 51l10-10m-9 0h9v9" stroke="currentColor" color="#fffaf0" stroke-width="1.4" fill="none"/>
+      </g>
+      <path d="M42 78H998" stroke="#fffaf0" stroke-opacity=".45"/>
+      <text x="32" y="243" font-family="Times New Roman,Times,serif" font-size="199" letter-spacing="-12">Orvel</text>
+      <text x="42" y="596" font-size="12" letter-spacing="2">RESIDENTIAL  /  01</text>
+      <text x="40" y="641" font-size="36" letter-spacing="-1.5" font-family="Times New Roman,Times,serif">Casa del Sol,  Mallorca</text>
+      <g stroke="#fffaf0" fill="none" stroke-width="1.4">
+        <circle cx="910" cy="620" r="26"/><circle cx="971" cy="620" r="26"/>
+        <path d="M920 620h-20l7-7m-7 7l7 7M961 620h20l-7-7m7 7l-7 7"/>
+      </g>
+    </g>
+  </g>
+</g>
+</svg>

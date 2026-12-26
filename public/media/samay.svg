@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="1200" height="900" font-family="Arial, Helvetica, sans-serif">
+<title>Samay mobile time tracker</title>
+<desc>Two phones showing a lavender focus timer and a weekly activity chart in dark mode.</desc>
+<defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" stitchTiles="stitch" seed="4"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="25"/></filter>
+  <filter id="contact" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+  <clipPath id="frame"><rect width="1040" height="684" rx="4"/></clipPath>
+  <linearGradient id="field" x2="1" y2="0.84"><stop offset="0" stop-color="#ebe5fc"/><stop offset="0.5" stop-color="#c8b7f5"/><stop offset="1" stop-color="#a48cdb"/></linearGradient>
+  <linearGradient id="edge" x2="0.66" y2="0.82"><stop offset="0" stop-color="#a39fab"/><stop offset="0.167" stop-color="#fbfaff"/><stop offset="0.333" stop-color="#524d5e"/><stop offset="0.5" stop-color="#151418"/><stop offset="0.667" stop-color="#adaabb"/><stop offset="0.833" stop-color="#373447"/><stop offset="1" stop-color="#c0bacf"/></linearGradient>
+  <linearGradient id="screen" x2="0.9" y2="1"><stop offset="0" stop-color="#24222c"/><stop offset="0.5" stop-color="#17161b"/><stop offset="1" stop-color="#131216"/></linearGradient>
+  <linearGradient id="clock" x2="1" y2="0"><stop offset="0" stop-color="#f5eefe"/><stop offset="0.5" stop-color="#c2a6fd"/><stop offset="1" stop-color="#9b74eb"/></linearGradient>
+  <g id="brand" fill="#c5a9fe">
+    <path d="M0 12A12 12 0 0 1 12 0v12H0ZM13 25A12 12 0 0 0 25 13H13Z"/>
+    <circle cx="19" cy="6" r="6"/><circle cx="6" cy="19" r="6"/>
+  </g>
+  <g id="phone">
+    <rect x="-9" y="24" width="370" height="676" rx="56" fill="#170f30" opacity=".56" filter="url(#shadow)"/>
+    <rect x="-1" y="7" width="353" height="690" rx="53" fill="#140f25" opacity=".5" filter="url(#contact)"/>
+    <rect width="352" height="694" rx="52" fill="url(#edge)" stroke="#787580" stroke-width="1"/>
+    <rect x="3" y="3" width="346" height="688" rx="49" fill="#08070a"/>
+    <rect x="11" y="11" width="330" height="672" rx="42" fill="url(#screen)"/>
+    <rect x="124" y="21" width="104" height="28" rx="14" fill="#030305"/>
+    <circle cx="214" cy="35" r="6" fill="#0a090d"/>
+    <circle cx="214" cy="35" r="3" fill="#19192c"/>
+    <g fill="#f6f3ff">
+      <text x="48" y="40" font-size="14" font-weight="700">9:41</text>
+      <path d="M251 40v-4h3v4Zm5 0v-6h3v6Zm5 0v-8h3v8Zm5 0V30h3v10Z"/>
+      <rect x="296" y="31" width="18" height="9" rx="2" fill="none" stroke="#fff"/>
+      <rect x="298" y="33" width="14" height="5" rx="1"/>
+      <path d="M275 33q8-7 16 0m-14 3q6-5 12 0m-9 3q3-3 6 0" fill="none" stroke="#fff" stroke-width="1.9"/>
+      <rect x="122" y="670" width="108" height="4" rx="2"/>
+    </g>
+    <path d="M34 590H318" stroke="#3e3c46"/>
+  </g>
+  <g id="tabs" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+    <circle cx="68" cy="619" r="10"/><path d="M68 613v6l4 3M138 627v-9m7 9v-16m7 16v-12M212 627h20v-14h-11l-3-3h-6ZM272 619a10 10 0 1 0 20 0a10 10 0 1 0-20 0M278 625q4-5 8 0"/><circle cx="282" cy="616" r="3"/>
+  </g>
+  <g id="tabLabels" font-size="11" text-anchor="middle">
+    <text x="68" y="646">Timer</text><text x="145" y="646">Activity</text><text x="222" y="646">Projects</text><text x="282" y="646">Profile</text>
+  </g>
+</defs>
+<rect width="1200" height="900" fill="url(#field)"/>
+<g stroke="#f9f3ff" stroke-width="1.5" opacity=".39" fill="none"><circle cx="966" cy="620" r="630"/><circle cx="966" cy="620" r="686"/><circle cx="966" cy="620" r="742"/><circle cx="966" cy="620" r="798"/><circle cx="966" cy="620" r="854"/><circle cx="966" cy="620" r="910"/><circle cx="966" cy="620" r="966"/><circle cx="966" cy="620" r="1022"/></g>
+<rect width="1200" height="900" opacity=".2" filter="url(#grain)" style="mix-blend-mode:soft-light"/>
+<g fill="#f7f6fa">
+  <g transform="translate(197 78)">
+    <use xlink:href="#phone"/>
+    <use xlink:href="#brand" transform="translate(36 76)"/>
+    <text x="69" y="97" font-size="23" font-weight="600" letter-spacing="-1.2">Samay</text>
+    <g fill="#dfdce7"><circle cx="293" cy="89" r="2"/><circle cx="302" cy="89" r="2"/><circle cx="311" cy="89" r="2"/></g>
+    <g transform="translate(176 267)">
+      <circle r="120" fill="none" stroke="#393743" stroke-width="11"/>
+      <circle r="120" fill="none" stroke="url(#clock)" stroke-width="11" stroke-dasharray="522 754" stroke-linecap="round" transform="rotate(-90)"/>
+      <circle cx="-112.2" cy="42.5" r="12" fill="#e7dbff" stroke="#a37ff3" stroke-width="5"/>
+      <g stroke-linecap="round"><path d="M0-105v10" transform="rotate(0)" stroke="#d7d0df" stroke-width="1.6"/><path d="M0-105v4" transform="rotate(6)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(12)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(18)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(24)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v10" transform="rotate(30)" stroke="#d7d0df" stroke-width="1.6"/><path d="M0-105v4" transform="rotate(36)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(42)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(48)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(54)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v10" transform="rotate(60)" stroke="#d7d0df" stroke-width="1.6"/><path d="M0-105v4" transform="rotate(66)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(72)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(78)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(84)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v10" transform="rotate(90)" stroke="#d7d0df" stroke-width="1.6"/><path d="M0-105v4" transform="rotate(96)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(102)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(108)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(114)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v10" transform="rotate(120)" stroke="#d7d0df" stroke-width="1.6"/><path d="M0-105v4" transform="rotate(126)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(132)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(138)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(144)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v10" transform="rotate(150)" stroke="#d7d0df" stroke-width="1.6"/><path d="M0-105v4" transform="rotate(156)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(162)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(168)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(174)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v10" transform="rotate(180)" stroke="#d7d0df" stroke-width="1.6"/><path d="M0-105v4" transform="rotate(186)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(192)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(198)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(204)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v10" transform="rotate(210)" stroke="#d7d0df" stroke-width="1.6"/><path d="M0-105v4" transform="rotate(216)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(222)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(228)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(234)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v10" transform="rotate(240)" stroke="#d7d0df" stroke-width="1.6"/><path d="M0-105v4" transform="rotate(246)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(252)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(258)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(264)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v10" transform="rotate(270)" stroke="#d7d0df" stroke-width="1.6"/><path d="M0-105v4" transform="rotate(276)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(282)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(288)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(294)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v10" transform="rotate(300)" stroke="#d7d0df" stroke-width="1.6"/><path d="M0-105v4" transform="rotate(306)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(312)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(318)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(324)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v10" transform="rotate(330)" stroke="#d7d0df" stroke-width="1.6"/><path d="M0-105v4" transform="rotate(336)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(342)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(348)" stroke="#6a627e" stroke-width="1"/><path d="M0-105v4" transform="rotate(354)" stroke="#6a627e" stroke-width="1"/></g>
+      <g text-anchor="middle">
+        <text y="-34" font-size="11" letter-spacing="2" fill="#c7acf7">FOCUS</text>
+        <text y="15" font-size="45" letter-spacing="-2">01:24:36</text>
+        <text y="44" font-size="14" fill="#b9b4c6">of 2 hours</text>
+      </g>
+    </g>
+    <rect x="44" y="427" width="264" height="54" rx="16" fill="#2b2933"/>
+    <circle cx="70" cy="454" r="6" fill="#dbffac"/>
+    <text x="88" y="459" font-size="16">Interface design</text>
+    <path d="M276 452l5 5 5-5" stroke="#cecbd6" stroke-width="1.7" fill="none"/>
+    <rect x="44" y="500" width="199" height="57" rx="29" fill="#caafff"/>
+    <circle cx="278" cy="528" r="28" fill="#34313d"/>
+    <rect x="271" y="521" width="14" height="14" rx="3"/>
+    <g fill="#201a2c">
+      <text x="127" y="534" font-size="17" font-weight="600">Pause</text>
+      <path d="M101 521h5v15h-5Zm9 0h5v15h-5Z"/>
+    </g>
+    <use xlink:href="#tabs" stroke="#9f9ba9"/>
+    <use xlink:href="#tabLabels" fill="#aaa7b2"/>
+    <circle cx="68" cy="658" r="2.4" fill="#ccabff"/>
+  </g>
+  <g transform="translate(651 128)">
+    <use xlink:href="#phone"/>
+    <text x="36" y="100" font-size="29" letter-spacing="-1" font-weight="600">Activity</text>
+    <rect x="200" y="70" width="118" height="38" rx="19" fill="#373440"/>
+    <text x="218" y="94" font-size="14">This week</text>
+    <path d="M292 87l5 5 5-5" fill="none" stroke="#f7f3fb" stroke-width="1.5"/>
+    <rect x="30" y="135" width="292" height="258" rx="24" fill="#2a2832"/>
+    <text x="50" y="172" font-size="14" fill="#c6c1ce">Tracked time</text>
+    <text x="49" y="213" font-size="37" letter-spacing="-1.3">32h 15m</text>
+    <text x="232" y="209" font-size="15" fill="#c9f8ab">↗ 12.3%</text>
+    <g transform="translate(65 343)">
+      <path d="M0 0v-95" stroke="#3c3947" stroke-width="20" stroke-linecap="round"/>
+      <path d="M0 0v-44" stroke="#c7a6ff" stroke-width="20" stroke-linecap="round"/>
+      <text y="32" text-anchor="middle" fill="#c6c1ce" font-size="12">M</text>
+    </g><g transform="translate(102 343)">
+      <path d="M0 0v-95" stroke="#3c3947" stroke-width="20" stroke-linecap="round"/>
+      <path d="M0 0v-68" stroke="#c7a6ff" stroke-width="20" stroke-linecap="round"/>
+      <text y="32" text-anchor="middle" fill="#c6c1ce" font-size="12">T</text>
+    </g><g transform="translate(139 343)">
+      <path d="M0 0v-95" stroke="#3c3947" stroke-width="20" stroke-linecap="round"/>
+      <path d="M0 0v-30" stroke="#c7a6ff" stroke-width="20" stroke-linecap="round"/>
+      <text y="32" text-anchor="middle" fill="#c6c1ce" font-size="12">W</text>
+    </g><g transform="translate(176 343)">
+      <path d="M0 0v-95" stroke="#3c3947" stroke-width="20" stroke-linecap="round"/>
+      <path d="M0 0v-95" stroke="#d9ffac" stroke-width="20" stroke-linecap="round"/>
+      <text y="32" text-anchor="middle" fill="#c6c1ce" font-size="12">T</text>
+    </g><g transform="translate(213 343)">
+      <path d="M0 0v-95" stroke="#3c3947" stroke-width="20" stroke-linecap="round"/>
+      <path d="M0 0v-74" stroke="#c7a6ff" stroke-width="20" stroke-linecap="round"/>
+      <text y="32" text-anchor="middle" fill="#c6c1ce" font-size="12">F</text>
+    </g><g transform="translate(250 343)">
+      <path d="M0 0v-95" stroke="#3c3947" stroke-width="20" stroke-linecap="round"/>
+      <path d="M0 0v-34" stroke="#c7a6ff" stroke-width="20" stroke-linecap="round"/>
+      <text y="32" text-anchor="middle" fill="#c6c1ce" font-size="12">S</text>
+    </g><g transform="translate(287 343)">
+      <path d="M0 0v-95" stroke="#3c3947" stroke-width="20" stroke-linecap="round"/>
+      <path d="M0 0v-12" stroke="#c7a6ff" stroke-width="20" stroke-linecap="round"/>
+      <text y="32" text-anchor="middle" fill="#c6c1ce" font-size="12">S</text>
+    </g>
+    <text x="34" y="439" font-size="21" letter-spacing="-.7">By project</text><text x="272" y="437" font-size="13" fill="#c7adff">See all</text>
+    <g transform="translate(0 480)">
+      <circle cx="42" cy="-5" r="6" fill="#d9ffac"/>
+      <text x="60" font-size="15">Interface design</text>
+      <text x="316" font-size="15" text-anchor="end" fill="#c3bfcd">16h 20m</text>
+    </g><g transform="translate(0 520)">
+      <circle cx="42" cy="-5" r="6" fill="#c7a6ff"/>
+      <text x="60" font-size="15">Development</text>
+      <text x="316" font-size="15" text-anchor="end" fill="#c3bfcd">11h 15m</text>
+    </g><g transform="translate(0 560)">
+      <circle cx="42" cy="-5" r="6" fill="#f1ae7d"/>
+      <text x="60" font-size="15">Research</text>
+      <text x="316" font-size="15" text-anchor="end" fill="#c3bfcd">4h 40m</text>
+    </g>
+    <use xlink:href="#tabs" stroke="#9f9ba9"/>
+    <use xlink:href="#tabLabels" fill="#aaa7b2"/>
+    <circle cx="145" cy="658" r="2.4" fill="#ccabff"/>
+  </g>
+</g>
+</svg>
