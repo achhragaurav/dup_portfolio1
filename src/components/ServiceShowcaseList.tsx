@@ -1,44 +1,54 @@
 "use client";
 
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { ArrowUpRight, Clock3, Layers2 } from "lucide-react";
-import { services, numberLabel } from "@/data/services";
+import { services, numberLabel, type ServiceId } from "@/data/services";
 import { platforms } from "@/data/platforms";
 import { useInquiry } from "./InquiryModal";
 import { Media } from "./Media";
 
 type Service = (typeof services)[number];
 
-function ProjectFrame({ preview }: { preview: Service["preview"] }) {
-  const frame = useRef<HTMLDivElement>(null);
+const pinnedQuery = "(min-width: 901px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)";
+function subscribeToLayout(update: () => void) {
+  const query = window.matchMedia(pinnedQuery);
+  query.addEventListener("change", update);
+  return () => query.removeEventListener("change", update);
+}
+
+function ServiceBlock({ item, order, pinned, active }: {
+  item: Service; order: number; pinned: boolean; active: boolean;
+}) {
+  const article = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "end start"] });
+  const { scrollYProgress } = useScroll({ target: article, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-3.6%", "3.6%"]);
-  return (
-    <figure className="project">
-      <div ref={frame} className="project-mask relative overflow-hidden">
+  const { preview } = item;
+  const project = (
+    <figure className="project" data-active={active} aria-hidden={pinned && !active}>
+      <div className="project-mask relative overflow-hidden">
         <motion.div className="project-img" style={reduce ? {} : { y }}>
           <Media slot={preview.id} />
         </motion.div>
       </div>
       <figcaption className="flex items-center justify-between gap-4">
-        <span>{preview.name}</span>
+        <span>{pinned && <span className="mono">{numberLabel(order)} / {numberLabel(services.length)} · </span>}{preview.name}</span>
         <span>{preview.sector}</span>
       </figcaption>
     </figure>
   );
-}
-
-function ServiceBlock({ item, order }: { item: Service; order: number }) {
-  const reduce = useReducedMotion();
   const { openInquiry } = useInquiry();
   const tools = [
     "tools" in item ? item.tools : null,
     ...item.platforms.map(id => platforms.find(platform => platform.id === id)?.name),
   ].filter(Boolean);
   return (
-    <article id={item.id} className="service-block" tabIndex={-1} aria-labelledby={item.id + "-heading"}>
+    <>
+    {pinned && project}
+    <article ref={article} id={item.id} className="service-block" tabIndex={-1}
+      style={pinned ? { gridRow: order } : undefined} aria-labelledby={item.id + "-heading"}>
+      {!pinned && project}
       <div className="service-info">
         <div className="mono counter">
           <span>{numberLabel(order)}</span> / {numberLabel(services.length)}
@@ -72,15 +82,19 @@ function ServiceBlock({ item, order }: { item: Service; order: number }) {
           Ask about {item.name} <ArrowUpRight size={18} aria-hidden />
         </button>
       </div>
-      <ProjectFrame preview={item.preview} />
     </article>
+    </>
   );
 }
 
-export function ServiceShowcaseList() {
+export function ServiceShowcaseList({ active }: { active: ServiceId }) {
+  const pinned = useSyncExternalStore(subscribeToLayout, () => window.matchMedia(pinnedQuery).matches, () => false);
   return (
-    <div className="wrap showcases">
-      {services.map((item, i) => <ServiceBlock key={item.id} item={item} order={i + 1} />)}
+    <div className="wrap showcases" data-pinned={pinned}
+      style={pinned ? { gridTemplateRows: `repeat(${services.length}, auto)` } : undefined}>
+      {services.map((item, i) => (
+        <ServiceBlock key={item.id} item={item} order={i + 1} pinned={pinned} active={active === item.id} />
+      ))}
     </div>
   );
 }

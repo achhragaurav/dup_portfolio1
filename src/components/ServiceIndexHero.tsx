@@ -6,6 +6,7 @@ import { ArrowDown, ArrowDownRight } from "lucide-react";
 import { services, numberLabel, type ServiceId } from "@/data/services";
 import { Burst, StartButton } from "./Shared";
 import { Media } from "./Media";
+import { ServiceShowcaseList } from "./ServiceShowcaseList";
 
 function Sculpture() {
   const reduce = useReducedMotion();
@@ -47,7 +48,7 @@ function Sculpture() {
   );
 }
 
-function ServiceIndex() {
+function ServiceExplorer() {
   const [active, setActive] = useState<ServiceId | null>(null);
   const [compact, setCompact] = useState(false);
   const index = useRef<HTMLElement>(null);
@@ -63,13 +64,14 @@ function ServiceIndex() {
       const headerHeight = header!.offsetHeight;
       const stuck = nav!.getBoundingClientRect().bottom <= headerHeight + 63;
       setCompact(stuck);
-      const line = Math.max(headerHeight + 80, window.innerHeight * 0.42);
+      const line = (window.innerHeight + headerHeight + 60) / 2;
       const current = targets.findIndex(element => {
         if (!element) return false;
         const { top, bottom } = element.getBoundingClientRect();
         return top <= line && bottom > line;
       });
-      setActive(current >= 0 ? services[current].id : null);
+      const pastLast = targets.at(-1)!.getBoundingClientRect().bottom <= line;
+      setActive(current >= 0 ? services[current].id : pastLast ? services.at(-1)!.id : null);
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -85,6 +87,7 @@ function ServiceIndex() {
   }, []);
 
   return (
+    <>
     <nav ref={index} className="service-index" data-compact={compact} aria-label="Service index">
       <div className="index-items wrap">
         {services.map(({ id, name, timing }, i) => (
@@ -98,6 +101,8 @@ function ServiceIndex() {
         ))}
       </div>
     </nav>
+    <ServiceShowcaseList active={active ?? services[0].id} />
+    </>
   );
 }
 
@@ -125,7 +130,7 @@ export function ServiceIndexHero() {
         </div>
         <Sculpture />
       </div>
-      <ServiceIndex />
+      <ServiceExplorer />
     </>
   );
 }

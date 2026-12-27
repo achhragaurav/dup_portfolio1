@@ -183,6 +183,31 @@ test("clipboard denial offers a usable fallback", async ({ page }) => {
 
 test.describe("motion enabled", () => {
   test.use({ reducedMotion: "no-preference" });
+  test("project previews follow the service in both scroll directions", async ({ page }, info) => {
+    const phone = page.viewportSize()!.width === 390;
+    const index = page.getByRole("navigation", { name: "Service index" });
+    let pinnedY: number | undefined;
+    for (const i of [0, 1, 2, 3, 4, 2, 0]) {
+      const { id, preview } = services[i];
+      const block = page.locator(`#${id}`);
+      await block.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "start" }));
+      await expect(index.locator("[aria-current]")).toHaveAttribute("href", "#" + id);
+      const project = phone ? block.locator("figure") : page.locator('.showcases > figure[data-active="true"]');
+      await expect(project.locator("figcaption")).toContainText(preview.name);
+      await expect(project).toHaveCSS("opacity", "1");
+      await expect(project.locator("img")).toHaveCSS("opacity", "1");
+      const bounds = (await project.locator(".project-mask").boundingBox())!;
+      if (phone) {
+        expect(bounds.y + bounds.height).toBeLessThan((await block.locator("h2").boundingBox())!.y);
+      } else {
+        pinnedY ??= bounds.y;
+        expect(bounds.y).toBeCloseTo(pinnedY, 0);
+        expect(bounds.x + bounds.width).toBeLessThan((await block.boundingBox())!.x);
+      }
+      if (i === 1) await page.screenshot({ path: info.outputPath("preview.png") });
+      await checkWidth(page);
+    }
+  });
   test("platform transitions finish with only the chosen cards", async ({ page }) => {
     const matrix = page.locator("#platforms");
     await matrix.evaluate(el => el.scrollIntoView({ behavior: "instant" }));
