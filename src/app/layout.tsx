@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { siteConfig } from "@/data/siteConfig";
+import { PortfolioShell } from "@/components/PortfolioShell";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import "./globals.css";
 
 const sans = localFont({
@@ -29,7 +32,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} ${serif.variable}`}>
-      <body id="top" tabIndex={-1}>{children}</body>
+      <body id="top" tabIndex={-1}>
+        <PortfolioShell>
+          <a href="#main" className="skip">Skip to content</a>
+          <Header />
+          <main id="main" tabIndex={-1}>{children}</main>
+          <Footer />
+        </PortfolioShell>
+      </body>
     </html>
   );
 }

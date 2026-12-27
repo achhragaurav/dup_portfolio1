@@ -192,7 +192,7 @@ function InquiryModal({ preset, onClose }: { preset: InquiryOptions; onClose: ()
   );
 }
 
-function Review({ draft, onEdit }: { draft: Draft; onEdit: () => void }) {
+export function Review({ draft, onEdit }: { draft: Draft; onEdit: () => void }) {
   const message = useRef<HTMLTextAreaElement>(null);
   const [status, setStatus] = useState<"idle" | "copying" | "copied" | "manual">("idle");
   const href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`;

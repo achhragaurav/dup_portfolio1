@@ -3,6 +3,7 @@
 import { useState, useRef, type KeyboardEvent } from "react";
 import { Plus } from "lucide-react";
 import { Burst, StartButton } from "./Shared";
+import { RevealTitle } from "./PageMotion";
 
 const questions = [
   ["How much will my project cost?", "I’ll ask about the pages, features and content you need, then send a fixed quote with milestones. I’ll list hosting and other ongoing costs separately so you can plan for them."],
@@ -30,7 +31,7 @@ export function FaqAccordion() {
     <section className="wrap faq grid" id="faq" aria-labelledby="faq-heading">
       <div>
         <p className="eyebrow"><Burst className="burst" /> FAQ</p>
-        <h2 className="section-title" id="faq-heading">Good to <em>know.</em></h2>
+        <RevealTitle id="faq-heading" text="Good to know." italic />
         <StartButton label="Ask a question" />
       </div>
       <div>

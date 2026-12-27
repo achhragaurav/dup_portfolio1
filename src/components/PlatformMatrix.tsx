@@ -7,6 +7,7 @@ import { type Filter, type PlatformId, filters, filterPlatforms } from "@/data/p
 import { numberLabel } from "@/data/services";
 import { useInquiry } from "./InquiryModal";
 import { Burst, StartButton } from "./Shared";
+import { RevealTitle } from "./PageMotion";
 
 function PlatformMark({ id }: { id: PlatformId }) {
   const marks = {
@@ -32,7 +33,7 @@ export function PlatformMatrix() {
       <div className="section-head">
         <div>
           <p className="eyebrow"><Burst className="burst" />Platforms</p>
-          <h2 id="platform-title" className="section-title">The right <em>platform.</em></h2>
+          <RevealTitle id="platform-title" text="The right platform." italic />
         </div>
         <p>Who edits your site? What do you sell? Those answers shape the tools I recommend.</p>
       </div>

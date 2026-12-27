@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "./hero.css";
 @import "./sections.css";
+@import "lenis/dist/lenis.css";
+@import "./motion.css";
+@import "./portfolio.css";
+@import "./details.css";
 
 @theme inline {
   --font-sans: var(--inter), Arial, sans-serif;
@@ -8,17 +12,17 @@
 }
 
 :root {
-  --paper: #f8f8f5;
+  --paper: #f3f2ee;
   --ink: #151513;
   --muted: #5b5b56;
   --rule: #cfcec8;
   --accent: #ff5b22;
   --focus: #c63a06;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --gutter: clamp(24px, 5.55vw, 112px);
+  --gutter: clamp(24px, 2.25vw, 72px);
   --header: clamp(76px, 10.2svh, 96px);
   --rail: 60px;
-  --ease: cubic-bezier(.2,.75,.2,1);
+  --ease: cubic-bezier(.3,.72,.12,1);
   --section-space: clamp(76px, 8vw, 140px);
 }
 

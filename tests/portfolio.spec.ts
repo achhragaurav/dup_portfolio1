@@ -21,7 +21,7 @@ async function checkContrast(page: Page) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/services");
   await page.evaluate(async () => { await document.fonts.ready; });
 });
 
@@ -37,6 +37,9 @@ test.afterEach(async ({ page }) => {
 
 test("reduced motion, header tab order, and accessible mobile navigation", async ({ page }, info) => {
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  await expect(page.locator("#hero h1 span").first()).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".showcases")).toHaveAttribute("data-pinned", "false");
+  await expect(page.locator("html")).not.toHaveClass(/\blenis\b/);
   await checkWidth(page);
   await page.screenshot({ path: info.outputPath("hero.png") });
   await checkContrast(page);
@@ -52,7 +55,7 @@ test("reduced motion, header tab order, and accessible mobile navigation", async
   }
   const container = mobile ? page.getByRole("dialog") : page.locator("header");
   for (const [i, { id }] of navigation.entries()) {
-    const link = container.locator(`a[href="#${id}"]:visible`);
+    const link = container.locator(`a[href="/${id}"]:visible`);
     if (i === 0) await link.focus();
     else await page.keyboard.press("Tab");
     await expect(link).toBeFocused();
@@ -217,12 +220,29 @@ test.describe("motion enabled", () => {
       await checkWidth(page);
     }
   });
+  test("navigation still lands below the header after the matrix shrinks", async ({ page }) => {
+    await page.locator("#platforms").evaluate(el => el.scrollIntoView({ behavior: "instant" }));
+    await page.locator("#platforms button[aria-pressed]").filter({ hasText: "Custom" }).click();
+    await expect(page.locator("#platforms .platform-card")).toHaveCount(3);
+    await page.locator('#hero a[href="#process"]').click();
+    await expect(page).toHaveURL(/#process$/);
+    await expect.poll(() => page.evaluate(() => Math.abs(
+      document.querySelector("#process")!.getBoundingClientRect().top -
+        document.querySelector("header")!.getBoundingClientRect().bottom,
+    ))).toBeLessThan(2);
+    await expect(page.locator("#process-title")).toBeInViewport();
+  });
   test("smooth scroll lands on the selected service", async ({ page }) => {
+    await expect(page.locator("html")).toHaveClass(/\blenis\b/);
     await expect(page.locator("html")).toHaveCSS("scroll-behavior", "smooth");
     const link = page.getByRole("navigation", { name: "Service index" }).locator('a[href="#ui-ux"]');
     await link.click();
     await expect(link).toHaveAttribute("aria-current", "location");
     await expect(page.locator("#ui-ux")).toBeInViewport();
+    await expect.poll(() => page.evaluate(() => Math.abs(
+      document.querySelector("#ui-ux")!.getBoundingClientRect().top -
+        document.querySelector(".index-items")!.getBoundingClientRect().bottom,
+    ))).toBeLessThan(2);
     await checkWidth(page);
   });
 });

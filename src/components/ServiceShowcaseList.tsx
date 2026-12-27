@@ -7,6 +7,7 @@ import { services, numberLabel, type ServiceId } from "@/data/services";
 import { platforms } from "@/data/platforms";
 import { useInquiry } from "./InquiryModal";
 import { Media } from "./Media";
+import { RevealTitle } from "./PageMotion";
 
 type Service = (typeof services)[number];
 
@@ -53,7 +54,7 @@ function ServiceBlock({ item, order, pinned, active }: {
         <div className="mono counter">
           <span>{numberLabel(order)}</span> / {numberLabel(services.length)}
         </div>
-        <h2 className="section-title" id={item.id + "-heading"}>{item.name}</h2>
+        <RevealTitle id={item.id + "-heading"} text={item.name} />
         <p className="service-copy">{item.description}</p>
         <dl className="attributes grid">
           <div>

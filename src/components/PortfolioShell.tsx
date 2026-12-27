@@ -4,11 +4,14 @@ import { MotionConfig, motion, useScroll, useMotionValueEvent } from "framer-mot
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowUp } from "lucide-react";
 import { InquiryProvider } from "./InquiryModal";
+import { usePathname } from "next/navigation";
+import { PageMotion } from "./PageMotion";
 
 function ScrollTools() {
   const { scrollYProgress, scrollY } = useScroll();
   const [pastHero, setPastHero] = useState(false);
   useEffect(() => {
+    document.documentElement.toggleAttribute("data-scrolled", window.scrollY > 2);
     const hero = document.getElementById("hero");
     if (!hero) return;
     const observer = new IntersectionObserver(([entry]) => {
@@ -40,7 +43,8 @@ function ScrollTools() {
 export function PortfolioShell({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <InquiryProvider>
+      <InquiryProvider key={usePathname()}>
+        <PageMotion />
         {children}
         <ScrollTools />
       </InquiryProvider>

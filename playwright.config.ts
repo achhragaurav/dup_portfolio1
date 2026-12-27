@@ -1,9 +1,11 @@
 import { defineConfig } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:3417";
+const port = Number(process.env.PORTFOLIO_TEST_PORT || 3498);
+const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: "./tests",
+  build: { external: ["**/.next/**"] },
   timeout: 45_000,
   workers: 2,
   reporter: "list",
@@ -18,9 +20,5 @@ export default defineConfig({
     { name: "tablet", use: { viewport: { width: 1024, height: 768 } } },
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
   ],
-  webServer: {
-    command: "node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3417",
-    url: baseURL,
-    reuseExistingServer: !process.env.CI,
-  },
+  globalSetup: "./tests/test-server.ts",
 });

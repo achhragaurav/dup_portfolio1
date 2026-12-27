@@ -11,8 +11,8 @@ export const siteConfig = {
 };
 
 export const navigation = [
+  { id: "works", name: "Works" },
   { id: "services", name: "Services" },
-  { id: "platforms", name: "Platforms" },
-  { id: "process", name: "Process" },
-  { id: "faq", name: "FAQ" },
+  { id: "about", name: "About" },
+  { id: "contact", name: "Contact" },
 ] as const;

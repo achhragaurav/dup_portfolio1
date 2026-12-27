@@ -1,0 +1,67 @@
+html.lenis-smooth { scroll-behavior: auto; }
+.platform-grid, .service-index, .showcases { overflow-anchor: none; }
+.word-mask {
+  display: inline-block;
+  vertical-align: bottom;
+  padding: .12em .1em .27em;
+  margin: -.12em -.1em -.27em;
+  overflow: hidden;
+}
+.word { display: block; }
+.active-line {
+  position: absolute;
+  bottom: -1px;
+  height: 3px;
+  inset-inline: 0;
+  background: var(--accent);
+}
+[data-compact="true"] .index-link[aria-current]::after { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .index-link { --beat: 0ms; }
+  .index-link:nth-child(2) { --beat: 55ms; }
+  .index-link:nth-child(3) { --beat: 110ms; }
+  .index-link:nth-child(4) { --beat: 165ms; }
+  .index-link:nth-child(5) { --beat: 220ms; }
+  .index-link > :is(.index-id,.index-title,.index-timing,.index-arrow) {
+    animation: settle .72s var(--ease) calc(270ms + var(--beat)) backwards;
+  }
+  /* Masked type and supporting copy arrive on different beats. */
+  [data-arrived] .word { animation: word-in .84s cubic-bezier(.17,.83,.22,1) backwards; }
+  [data-arrived] .burst { animation: turn 1.12s var(--ease) backwards; }
+  [data-arrived] :is(.counter,.service-copy,.attributes), .section-head[data-arrived] > p,
+  .filters[data-arrived], .question[data-arrived], .footer-grid[data-arrived] > div {
+    animation: settle .74s var(--ease) backwards;
+  }
+  [data-arrived] .service-copy, .section-head[data-arrived] > p { animation-delay: .1s; }
+  [data-arrived] .attributes { animation-delay: .17s; }
+  .question[data-arrived]:nth-child(2), .footer-grid[data-arrived] > div:nth-child(2) { animation-delay: .06s; }
+  .question[data-arrived]:nth-child(3), .footer-grid[data-arrived] > div:nth-child(3) { animation-delay: .12s; }
+  .question[data-arrived]:nth-child(4), .footer-grid[data-arrived] > div:nth-child(4) { animation-delay: .18s; }
+  .question[data-arrived]:nth-child(n+5) { animation-delay: .22s; }
+  .platform-grid[data-arrived] { animation: settle .8s var(--ease) backwards; }
+  .timeline[data-arrived]::before { transform-origin: left; animation: draw-line 1.2s var(--ease); }
+  .showcases[data-arrived][data-pinned=true] .project-img img { animation: frame-in .93s var(--ease) backwards; }
+  [data-pinned=true] .project { transition: opacity .52s cubic-bezier(.25,.58,.45,1); }
+  [data-pinned=true] .project-img {
+    scale: 1.14;
+    translate: 0 2%;
+    transition: scale 1s var(--ease), translate .95s var(--ease);
+  }
+  [data-pinned=true] [data-active=true] .project-img { translate: 0; }
+  .footer-mark { overflow: hidden; }
+  .footer-mark[data-arrived] svg:first-child { animation: word-in 1s var(--ease) backwards; }
+  .footer-mark[data-arrived] text { animation: weight-in 1.35s var(--ease) backwards; }
+  .footer-mark[data-arrived] svg:last-child { animation: turn 1.36s var(--ease) backwards; }
+  .footer-mark svg:last-child { transition: rotate .8s var(--ease); }
+  .footer-mark:hover svg:last-child { rotate: 120deg; }
+  @keyframes turn { from { transform: rotate(-170deg) scale(.45); } }
+  @keyframes settle { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes word-in { from { transform: translateY(132%) rotate(4deg); } }
+  @keyframes draw-line { from { transform: scaleX(0); } }
+  @keyframes frame-in { from { opacity: 0; transform: translateY(30px) scale(.92); } }
+  @keyframes weight-in { from { font-weight: 160; } }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .timeline[data-arrived]::before { transform-origin: top; animation-name: draw-down; }
+  @keyframes draw-down { from { transform: scaleY(0); } }
+}

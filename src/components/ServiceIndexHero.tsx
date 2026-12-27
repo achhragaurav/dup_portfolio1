@@ -1,15 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, ArrowDownRight } from "lucide-react";
 import { services, numberLabel, type ServiceId } from "@/data/services";
-import { Burst, StartButton } from "./Shared";
+import { StartButton } from "./Shared";
 import { Media } from "./Media";
 import { ServiceShowcaseList } from "./ServiceShowcaseList";
 
-function Sculpture() {
+export function Sculpture() {
   const reduce = useReducedMotion();
+  const art = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: art, offset: ["start 18%", "end start"] });
+  const shift = useTransform(scrollYProgress, [0, 1], [0, 66]);
+  const rotation = useTransform(scrollYProgress, [0, 1], [0, -10]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.87]);
   const dx = useMotionValue(0);
   const dy = useMotionValue(0);
   const x = useSpring(dx, { stiffness: 90, damping: 18 });
@@ -25,7 +30,8 @@ function Sculpture() {
   }
 
   return (
-    <div className="art" onPointerMove={follow} onPointerLeave={() => { dx.set(0); dy.set(0); }}>
+    <div ref={art} className="art" onPointerMove={follow} onPointerLeave={() => { dx.set(0); dy.set(0); }}>
+      <motion.div className="absolute inset-0" style={reduce ? {} : { y: shift, rotate: rotation, scale }}>
       <svg viewBox="0 0 600 484" preserveAspectRatio="none" className="orbit" fill="none" aria-hidden>
         <path d="M29 391C-3 315 533 63 571 145" stroke="currentColor" strokeWidth="1.5" />
       </svg>
@@ -44,11 +50,13 @@ function Sculpture() {
         </g>
         <path d="M497 338Q500 366 526 369Q500 372 497 400Q494 372 468 369Q494 366 497 338Z"/>
       </motion.svg>
+      </motion.div>
     </div>
   );
 }
 
 function ServiceExplorer() {
+  const reduce = useReducedMotion();
   const [active, setActive] = useState<ServiceId | null>(null);
   const [compact, setCompact] = useState(false);
   const index = useRef<HTMLElement>(null);
@@ -97,6 +105,9 @@ function ServiceExplorer() {
             <span className="index-title">{name}</span>
             <span className="index-timing tabular-nums">{timing}</span>
             <ArrowDownRight className="index-arrow" size={22} strokeWidth={1.65} aria-hidden />
+            {compact && active === id && <motion.span aria-hidden className="active-line"
+              layoutId={reduce ? undefined : "active-service"}
+              transition={{ type: "spring", stiffness: 350, damping: 36 }} />}
           </a>
         ))}
       </div>
@@ -111,24 +122,17 @@ export function ServiceIndexHero() {
     <>
       <div id="hero" className="wrap hero">
         <div className="hero-intro">
-          <p className="eyebrow inline-flex items-center gap-3">
-            <Burst className="burst" /> Services
-          </p>
-          <h1 id="hero-heading">
-            <span>Design, code</span>
-            <span>&amp; <em>beyond</em><b>.</b></span>
-          </h1>
-          <p className="intro-copy">
-            I design and build websites and digital products, from the first sketch to ongoing support.
-          </p>
+          <h1 id="hero-heading"><span>Five services,</span><span>one designer.</span></h1>
+        </div>
+        <div className="service-intro">
+          <p className="intro-copy">I design, build and look after websites and digital products. Work directly with me from the first sketch to launch.</p>
           <div className="hero-actions flex items-center">
             <StartButton />
-            <a href="#web-design" className="text-link inline-flex items-center gap-2">
-              Explore services <ArrowDown size={17} aria-hidden />
+            <a href="#process" className="text-link inline-flex items-center gap-2">
+              Process <ArrowDown size={17} aria-hidden />
             </a>
           </div>
         </div>
-        <Sculpture />
       </div>
       <ServiceExplorer />
     </>

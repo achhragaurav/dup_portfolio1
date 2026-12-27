@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { siteConfig, navigation } from "@/data/siteConfig";
 import { services } from "@/data/services";
@@ -38,6 +39,8 @@ export function Footer() {
       <div className="footer-base flex flex-wrap items-center justify-between">
         <span>© {new Date().getFullYear()} {siteConfig.name}</span>
         <span className="tabular-nums">{siteConfig.projectCount} projects delivered</span>
+        <Link href="/privacy-policy">Privacy</Link>
+        <Link href="/terms">Terms</Link>
         <div className="footer-copy"><CopyEmail /></div>
         <a href="#top" className="inline-flex items-center gap-2">Back to top <ArrowUp aria-hidden size={15} /></a>
       </div>
