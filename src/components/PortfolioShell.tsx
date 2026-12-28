@@ -40,12 +40,21 @@ function ScrollTools() {
   );
 }
 
-export function PortfolioShell({ children }: { children: ReactNode }) {
+export function PortfolioShell({ children, header, footer }: {
+  children: ReactNode;
+  header: ReactNode;
+  footer: ReactNode;
+}) {
+  const path = usePathname();
+  if (path === "/") return children;
   return (
     <MotionConfig reducedMotion="user">
-      <InquiryProvider key={usePathname()}>
+      <InquiryProvider key={path}>
         <PageMotion />
-        {children}
+        <a href="#main" className="skip">Skip to content</a>
+        {header}
+        <main id="main" tabIndex={-1}>{children}</main>
+        {footer}
         <ScrollTools />
       </InquiryProvider>
     </MotionConfig>

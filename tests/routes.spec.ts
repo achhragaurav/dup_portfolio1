@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { projects } from "../src/data/projects";
+
 
 test.use({ reducedMotion: "no-preference" });
 
@@ -24,9 +24,10 @@ test("homepage, archive, case studies and page navigation", async ({ page }, inf
     await page.screenshot({ path: info.outputPath((path.slice(1) || "home").replace("/", "-") + ".png") });
   }
   await page.locator(".brand").click();
-  await expect(page.locator(".home-cover")).toBeVisible();
-  const slides = page.locator(".work-slide");
-  await expect(slides).toHaveCount(projects.length);
+  await expect(page.locator(".ahw.is-in")).toBeVisible();
+  const slides = page.locator(".wkc");
+  await expect(slides).toHaveCount(7);
+  await expect(page.locator(".ldr")).toBeHidden();
   await slides.first().evaluate(e => e.scrollIntoView({ behavior: "instant" }));
   await expect(slides.first()).toHaveCSS("position", phone ? "relative" : "sticky");
   if (!phone) {
@@ -37,7 +38,7 @@ test("homepage, archive, case studies and page navigation", async ({ page }, inf
     expect(first.y + first.height).toBeGreaterThan(second.y);
     await page.screenshot({ path: info.outputPath("stack.png") });
   }
-  await page.locator(".stack-section .section-head a").click();
+  await page.locator(".works .shead a").click();
   await expect(page).toHaveURL(/\/works$/);
   await page.getByRole("button", { name: "Index", exact: true }).click();
   await page.getByRole("button", { name: /Shopify/ }).click();
@@ -70,4 +71,48 @@ test("contact review keeps the brief when editing", async ({ page }) => {
   await expect(brief.getByLabel("Your name")).toHaveValue("Example");
   await brief.getByRole("button", { name: "Back", exact: true }).click();
   await expect(brief.getByLabel("Project details")).toHaveValue("A furniture catalogue");
+});
+
+test("Home portrait, navigation, service preview and FAQs", async ({page})=>{
+  await page.goto("/");
+  await expect(page.locator(".ahw.is-in")).toBeVisible();
+  await expect(page.locator(".ldr")).toBeHidden();
+  await expect.poll(()=>page.locator("canvas").evaluate(canvas=>{
+    const ctx=(canvas as HTMLCanvasElement).getContext("2d")!;
+    return ctx.getImageData(ctx.canvas.width/2,ctx.canvas.height*.6,1,1).data[3];
+  })).toBeGreaterThan(0);
+  if(page.viewportSize()!.width<=900){
+    await page.locator(".ah-menu").click();
+    await expect(page.locator(".mnav")).toBeVisible();
+    await page.locator(".mn-g button").click();
+    await expect(page.locator(".mn-g")).toHaveClass(/on/);
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".mnav")).toBeHidden();
+  }else{
+    await page.locator(".svc").evaluate(el=>el.scrollIntoView());
+    await page.locator(".dd button").hover();
+    await expect(page.locator(".dd-p")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".dd-p")).toBeHidden();
+    await page.locator(".ix-r").nth(2).hover();
+    await expect(page.locator("[data-dock-n]")).toHaveText("03 / 05");
+  }
+  const qs=page.locator(".acc-b");
+  await expect(qs).toHaveCount(6);
+  await expect(qs.first()).toHaveAttribute("aria-expanded","true");
+  await qs.nth(1).click();
+  await expect(qs.first()).toHaveAttribute("aria-expanded","false");
+  await expect(qs.nth(1)).toHaveAttribute("aria-expanded","true");
+  if (page.viewportSize()!.width > 900) {
+    const face = page.locator(".cl-i");
+    await face.hover();
+    await expect(face).not.toHaveClass(/is-grin/);
+    await page.locator(".cl-t a").hover();
+    await expect(face).toHaveClass(/is-grin/);
+    await page.locator(".ft-word").hover();
+    await expect(face).not.toHaveClass(/is-grin/);
+    await expect(page.locator(".fwc").first()).toHaveAttribute("style", /--w/);
+    await page.locator("[data-top]").click();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(3);
+  }
 });

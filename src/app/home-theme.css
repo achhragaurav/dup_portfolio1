@@ -1,0 +1,107 @@
+@font-face {
+  font-family: "Big Shoulders";
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(/home/fonts/gf/big-shoulders-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  font-style: normal;
+  font-weight: 300 600;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+  src: url(/home/fonts/gf/martian-mono-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Mona Sans";
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url(/home/fonts/gf/mona-sans-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Inter Variable;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/home/_astro/inter-latin-opsz-normal.BwkfbSeq.woff2)
+    format("woff2-variations");
+  unicode-range:
+    U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Spline Sans Mono Variable;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url(/home/_astro/spline-sans-mono-latin-wght-normal.DlaB5ohX.woff2)
+    format("woff2-variations");
+  unicode-range:
+    U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html:has(.ahw) {
+  --paper: #f4f2ee;
+  --paper-2: #ece9e3;
+  --white: #fff;
+  --ink: #0e0e0e;
+  --ink-2: #2a2927;
+  --mute: #6e6a63;
+  --line: #0e0e0e1c;
+  --line-2: #0e0e0e38;
+  --acc: #ff4d1f;
+  --acc-2: #ff6a3d;
+  --sky: #cfe3f2;
+  --sand: #f1e2c9;
+  --mint: #d3e8d6;
+  --peach: #f6d2c2;
+  --f: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fm: "Spline Sans Mono Variable", ui-monospace, monospace;
+  --gut: clamp(16px, 2.2vw, 32px);
+  --max: 1760px;
+  --sec: clamp(96px, 10vw, 176px);
+  --r-1: 20px;
+  --r-2: 12px;
+  --r-3: 8px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-ui: 0.24s;
+  --h-2: clamp(2.4rem, 1rem + 4vw, 5.6rem);
+  color-scheme: light;
+}
+
+.ahw {
+  --ah-ember: #2a0c02;
+  --ah-orange: #f4730f;
+  --ah-cream: #fffaf5;
+  --ah-card: #f6ece3;
+  --ah-white: #fff;
+  --ah-ink: #1d0902;
+  --ah-muted: #7d5a47;
+  --ah-display: "Big Shoulders", "Arial Narrow", sans-serif;
+  --ah-text: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
+  --ah-mono: "Martian Mono", ui-monospace, monospace;
+  --ah-gap: clamp(8px, 0.85vw, 12px);
+  --ah-pad: clamp(18px, 2.4vw, 36px);
+  --ah-ease: cubic-bezier(0.3, 0.72, 0.12, 1);
+}
