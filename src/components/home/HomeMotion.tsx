@@ -3,13 +3,14 @@
 import Lenis from "lenis";
 import { useLayoutEffect } from "react";
 import { portrait } from "./portrait";
+import { playIntro, clamp, easeOut } from "./intro";
+import { footerMotion } from "./footerMotion";
 import { controls } from "./controls";
 
 const get = (selector: string) =>
   document.querySelector<HTMLElement>(selector)!;
 const all = (selector: string) =>
   Array.from(document.querySelectorAll<HTMLElement>(selector));
-const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 function layout() {
   const hero = get(".ah-hero");
@@ -18,98 +19,40 @@ function layout() {
   const compact = innerWidth <= 900;
   const pad = parseFloat(getComputedStyle(get(".ah-logo")).left);
   const top = compact ? 84 : pad + 92;
-  // Fit the six display glyphs between the measured gutters and the profile panel.
-  const width = compact
-    ? Math.min(
-        hero.clientWidth - pad * 2,
-        get(".ah-stagebox").clientHeight * 0.838,
-      )
-    : panel.offsetLeft - 2.9472 * pad;
-  name.style.cssText =
-    "left:" + pad + "px;top:" + top + "px;font-size:" + width / 2.4486 + "px";
-  get("[data-tag-o]").style.cssText =
-    "left:" + pad + "px;top:" + (top - 17) + "px";
-  get("[data-tag-c]").style.cssText =
-    "left:" +
-    (pad + name.offsetWidth - 34) +
-    "px;top:" +
-    (top + name.offsetHeight + 9) +
+  // Measure the loaded variable font so short desktop screens and narrow
+  // tablets can constrain the title by height as well as by available width.
+  const box = get(".ah-stagebox");
+  const gap = parseFloat(getComputedStyle(panel).right) || 12;
+  const available = compact
+    ? box.clientWidth
+    : hero.clientWidth - panel.offsetWidth - 2 * gap - 0.6 * pad;
+  const maxHeight = compact
+    ? box.clientHeight * 0.26
+    : Math.min(hero.clientHeight / 2, hero.clientHeight - top - 230);
+  name.style.fontSize = "100px";
+  const sample = name.getBoundingClientRect();
+  name.style.fontSize =
+    100 *
+      Math.min(
+        (available - 2 * pad) / sample.width,
+        maxHeight / sample.height,
+      ) +
     "px";
-  const word = get(".ft-word");
-  const gutter = parseFloat(getComputedStyle(get(".ft .wrap")).paddingLeft);
-  word.style.setProperty(
-    "--fw",
-    (Math.min(innerWidth, 1760) - 2 * gutter) * 0.398405 + "px",
-  );
-}
-
-function playIntro(signal: AbortSignal, reduced: boolean) {
-  const hero = get(".ahw");
-  const root = document.documentElement;
-  if (reduced || scrollY || location.hash) {
-    hero.classList.add("is-in");
-    return;
-  }
-  root.classList.add("ld");
-  const counter = get(".ldr-n");
-  const label = get(".ldr-w b");
-  const line = get(".ldr-bar i");
-  const loader = get(".ldr");
-  get(".ldr-word").classList.add("ok");
-  const animations = all(".ldr-word span").map((letter, index) =>
-    letter.animate(
-      [
-        { transform: "translateY(105%)", fontWeight: 100 },
-        { transform: "translateY(0)", fontWeight: 560, offset: 0.42 },
-        {
-          transform: "translateY(0)",
-          fontWeight: 560,
-          offset: 0.68,
-          opacity: 1,
-        },
-        { transform: "translateY(-30%)", fontWeight: 560, opacity: 0 },
-      ],
-      {
-        duration: 1260,
-        delay: index * 38,
-        fill: "both",
-        easing: "cubic-bezier(.35,0,.15,1)",
-      },
-    ),
-  );
-  const start = performance.now();
-  let frame = requestAnimationFrame(function count(now) {
-    const elapsed = now - start;
-    const done = 1 - Math.pow(1 - clamp(elapsed / 870), 3);
-    counter.textContent = String(Math.round(100 * done)).padStart(3, "0");
-    line.style.transform = "scaleX(" + done + ")";
-    label.textContent =
-      done < 0.62 ? "DESIGN" : done < 0.99 ? "BUILD" : "READY";
-    if (elapsed < 920) frame = requestAnimationFrame(count);
-    else {
-      hero.classList.add("is-in");
-      const slide = loader.animate(
-        [{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }],
-        {
-          duration: 830,
-          easing: "cubic-bezier(.87,0,.13,1)",
-          fill: "forwards",
-        },
-      );
-      animations.push(slide);
-      slide.onfinish = () => root.classList.remove("ld");
-    }
-  });
-  signal.addEventListener("abort", () => {
-    cancelAnimationFrame(frame);
-    animations.forEach((a) => a.cancel());
-    root.classList.remove("ld");
-  });
+  name.style.top = top + "px";
+  name.style.left = pad + "px";
+  const opening = get("[data-tag-o]"),
+    closing = get("[data-tag-c]");
+  const rect = name.getBoundingClientRect(),
+    stage = box.getBoundingClientRect();
+  opening.style.left = pad + "px";
+  opening.style.top = top - 17 + "px";
+  closing.style.left = rect.right - stage.left - 34 + "px";
+  closing.style.top = rect.bottom - stage.top + 9 + "px";
 }
 
 function scrolling(signal: AbortSignal, reduced: boolean) {
   const header = get(".hd");
-  const hero = get(".ahw");
+  const hero = get(".ah-hero");
   const footer = get(".ft");
   const inside = get(".ft-in");
   const cards = all(".wkc").map((card) => ({
@@ -119,7 +62,7 @@ function scrolling(signal: AbortSignal, reduced: boolean) {
   }));
   const update = () => {
     const foot = footer.getBoundingClientRect();
-    const past = hero.getBoundingClientRect().bottom < 95;
+    const past = hero.getBoundingClientRect().bottom < 90;
     const stack = innerWidth > 1000 && !reduced;
     const amounts = cards.map((_, i) => {
       const next = cards[i + 1]?.card;
@@ -132,7 +75,7 @@ function scrolling(signal: AbortSignal, reduced: boolean) {
     });
     header.classList.toggle("solid", scrollY > 24);
     document.body.classList.toggle("ah-past", past);
-    document.body.classList.toggle("over-ft", foot.top < 90);
+    document.body.classList.toggle("over-ft", foot.top < 96);
     cards.forEach(({ layer, dim }, i) => {
       layer.style.transform = "scale(" + (1 - 0.07 * amounts[i]) + ")";
       dim.style.opacity = String(0.55 * amounts[i]);
@@ -154,13 +97,38 @@ function scrolling(signal: AbortSignal, reduced: boolean) {
         reveal.unobserve(entry.target);
       }
     },
-    { rootMargin: "0px 0px -6%" },
+    { rootMargin: "0px 0px -8%" },
   );
-  all(".rv,.ln,.bento2,.ft-word").forEach((element) => {
+  all(".rv,.ln,.h2").forEach((element) => {
     if (reduced) element.classList.add("in");
     else reveal.observe(element);
   });
-  signal.addEventListener("abort", () => reveal.disconnect());
+  const steps = new IntersectionObserver(
+    (entries) => {
+      entries
+        .filter((entry) => entry.isIntersecting)
+        .forEach(({ target }, index) => {
+          steps.unobserve(target);
+          target.animate(
+            Array.from({ length: 61 }, (_, i) => {
+              const remaining = 1 - easeOut(i / 60);
+              return {
+                opacity: 1 - remaining,
+                transform: "translateY(" + 40 * remaining + "px)",
+              };
+            }),
+            { duration: 1100, delay: 80 * index, fill: "backwards" },
+          );
+          target.classList.add("in");
+        });
+    },
+    { rootMargin: "0px 0px -12%" },
+  );
+  if (!reduced) all(".b2").forEach((card) => steps.observe(card));
+  signal.addEventListener("abort", () => {
+    reveal.disconnect();
+    steps.disconnect();
+  });
 }
 
 export function HomeMotion() {
@@ -170,8 +138,17 @@ export function HomeMotion() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lenis = reduced
       ? undefined
-      : new Lenis({ autoRaf: true, anchors: true, lerp: 0.1 });
+      : new Lenis({
+          autoRaf: true,
+          anchors: true,
+          lerp: 0.1,
+          wheelMultiplier: 0.95,
+        });
     document.documentElement.classList.add("home-ready");
+    const month = new Date().toLocaleString("en-US", { month: "long" });
+    all("[data-availability]").forEach((el) => {
+      el.textContent = month;
+    });
     layout();
     window.addEventListener("resize", layout, { signal });
     document.fonts.ready.then(() => {
@@ -184,7 +161,8 @@ export function HomeMotion() {
     );
     scrolling(signal, reduced);
     controls(signal, reduced, lenis);
-    playIntro(signal, reduced);
+    footerMotion(signal, reduced);
+    playIntro(signal, lenis);
     return () => {
       controller.abort();
       lenis?.destroy();

@@ -2,6 +2,19 @@
 @import "./home-theme.css";
 @import "./home.css";
 
+html:has(.ahw) {
+  --home-expo: linear(
+    0,
+    0.327 5%,
+    0.547 10%,
+    0.7 15%,
+    0.812 20%,
+    0.924 30%,
+    0.971 40%,
+    0.992 55%,
+    1
+  );
+}
 :where(html:has(.ahw)) .trail img {
   opacity: 0;
 }
@@ -18,45 +31,11 @@
   pointer-events: auto;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html.home-ready .ft-word .fwc > span {
-    transition:
-      transform 1.2s var(--ease),
-      font-variation-settings 0.35s var(--ease);
-  }
-  html.home-ready .b2 {
+  html.home-ready .b2:not(.in) {
     opacity: 0;
-    transform: translateY(48px);
-    transition:
-      opacity 0.9s var(--ease),
-      transform 1.2s var(--ease);
-  }
-  html.home-ready .bento2.in .b2 {
-    transform: none;
-    opacity: 1;
   }
   html.home-ready .fwc > span {
     transform: translateY(108%);
-  }
-  html.home-ready .ft-word.in .fwc > span {
-    transform: none;
-  }
-  html.home-ready .b2:nth-child(2),
-  html.home-ready .fwc:nth-child(2) > span {
-    transition-delay: 0.06s, 0s;
-  }
-  html.home-ready .b2:nth-child(3),
-  html.home-ready .fwc:nth-child(3) > span {
-    transition-delay: 0.12s, 0s;
-  }
-  html.home-ready .b2:nth-child(4),
-  html.home-ready .fwc:nth-child(4) > span {
-    transition-delay: 0.18s, 0s;
-  }
-  html.home-ready .fwc:nth-child(5) > span {
-    transition-delay: 0.24s, 0s;
-  }
-  html.home-ready .fwc:nth-child(6) > span {
-    transition-delay: 0.3s, 0s;
   }
 }
 @media (prefers-reduced-motion: reduce) {

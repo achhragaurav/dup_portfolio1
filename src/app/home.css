@@ -1918,6 +1918,7 @@ html:has(.ahw).lenis body {
 html:has(.ahw).ld {
   overflow: hidden;
 }
+html:not(.home-ready) .ldr[data-cover],
 html:has(.ahw).ld .ldr {
   z-index: 200;
   background: var(--ink);

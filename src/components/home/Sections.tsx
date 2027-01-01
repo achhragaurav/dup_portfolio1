@@ -55,7 +55,18 @@ function HeroArrows() {
 }
 export function Loader() {
   return (
-    <div className="ldr" aria-hidden="true">
+    <div className="ldr" aria-hidden="true" suppressHydrationWarning>
+      {/* Show the cover before the first paint while React is loading. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `try {
+        if (!location.hash && !sessionStorage.getItem("home-intro-seen") &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.currentScript.parentElement.setAttribute("data-cover", "");
+        }
+      } catch {}`,
+        }}
+      />
       <div className="ldr-top mono">
         <span className="ldr-w">
           <i></i>
@@ -88,7 +99,14 @@ export function Navigation() {
         <div className="hd-meta">
           <span className="small">
             <span className="live"></span>
-            <b>Available for projects from December</b>
+            <b>
+              <span>
+                Available for projects from{" "}
+                <time data-availability="">
+                  {new Date().toLocaleString("en-US", { month: "long" })}
+                </time>
+              </span>
+            </b>
             <br />
             <a href="mailto:asho98375@gmail.com">asho98375@gmail.com</a>
           </span>
@@ -476,7 +494,13 @@ export function MobileMenu() {
           </div>
         </div>
         <p className="mn-bk">
-          <span className="live"></span>Available for projects from December
+          <span className="live"></span>
+          <span>
+            Available for projects from{" "}
+            <time data-availability="">
+              {new Date().toLocaleString("en-US", { month: "long" })}
+            </time>
+          </span>
         </p>
       </div>
     </div>
@@ -612,7 +636,12 @@ export function Hero() {
                 <p className="ah-label">
                   <i></i>Available for work
                 </p>
-                <p className="ah-when">Freelance · from December</p>
+                <p className="ah-when">
+                  Freelance · from{" "}
+                  <time data-availability="">
+                    {new Date().toLocaleString("en-US", { month: "long" })}
+                  </time>
+                </p>
               </div>
             </div>
           </div>
@@ -1821,7 +1850,12 @@ export function Closing() {
             <span className="mono">
               <span className="live"></span>
               <b style={{ color: "#fff" }}>
-                Available for projects from December
+                <span>
+                  Available for projects from{" "}
+                  <time data-availability="">
+                    {new Date().toLocaleString("en-US", { month: "long" })}
+                  </time>
+                </span>
               </b>
               <br />
               asho98375@gmail.com
@@ -1867,8 +1901,13 @@ export function HomeFooter() {
               </a>
               <div className="ft-now">
                 <p>
-                  <span className="live"></span>Available for projects from
-                  December
+                  <span className="live"></span>
+                  <span>
+                    Available for projects from{" "}
+                    <time data-availability="">
+                      {new Date().toLocaleString("en-US", { month: "long" })}
+                    </time>
+                  </span>
                 </p>
                 <p className="mono">Working with clients worldwide</p>
               </div>

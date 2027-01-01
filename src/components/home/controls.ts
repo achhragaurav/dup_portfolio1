@@ -5,20 +5,6 @@ const get = (selector: string) =>
 const all = (selector: string) =>
   Array.from(document.querySelectorAll<HTMLElement>(selector));
 
-// Sampled at 1440px. Each row gives the pointer position and the six glyph
-// weights. Lighter neighbours compensate as the focused letters expand.
-const wordWeights = [
-  [10, 900, 485, 331, 319, 318, 318],
-  [180, 900, 669, 303, 249, 242, 241],
-  [390, 692, 900, 510, 250, 175, 159],
-  [590, 251, 817, 900, 528, 253, 118],
-  [790, 100, 338, 872, 900, 617, 177],
-  [940, 100, 140, 529, 892, 900, 391],
-  [1080, 136, 149, 317, 666, 900, 783],
-  [1250, 270, 272, 305, 453, 756, 900],
-  [1380, 366, 366, 373, 420, 581, 900],
-];
-
 export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
   const menu = get(".mnav");
   const burger = get(".burger");
@@ -27,6 +13,8 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
   const groupButton = get(".mn-g button");
   const dropdown = get(".dd");
   const toggle = get(".dd button");
+  let collapseTimer = 0;
+  signal.addEventListener("abort", () => clearTimeout(collapseTimer));
   let returnFocus = heroButton;
   const expand = (open: boolean) => {
     group.classList.toggle("on", open);
@@ -35,6 +23,7 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
   };
   expand(false);
   function mobile(open: boolean) {
+    clearTimeout(collapseTimer);
     menu.classList.toggle("open", open);
     document.body.classList.toggle("menu-open", open);
     menu.setAttribute("aria-hidden", String(!open));
@@ -48,7 +37,7 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
       lenis?.stop();
       burger.focus({ preventScroll: true });
     } else {
-      expand(false);
+      collapseTimer = window.setTimeout(() => expand(false), 720);
       lenis?.start();
       returnFocus.focus({ preventScroll: true });
     }
@@ -95,6 +84,7 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
     (event) => {
       if (event.key === "ArrowDown") {
         event.preventDefault();
+        event.stopPropagation();
         show(true);
         get(".dd-list a").focus();
       }
@@ -106,7 +96,16 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
     (event) => {
       const items = all(".dd-p a");
       const index = items.indexOf(event.target as HTMLElement);
-      if (index < 0 || !["ArrowDown", "ArrowUp"].includes(event.key)) return;
+      if (
+        index < 0 ||
+        !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)
+      )
+        return;
+      if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        items[event.key === "Home" ? 0 : items.length - 1].focus();
+        return;
+      }
       event.preventDefault();
       const step = event.key === "ArrowDown" ? 1 : -1;
       items[(index + step + items.length) % items.length].focus();
@@ -121,13 +120,18 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
   dropdown.addEventListener(
     "pointerenter",
     (e) => {
-      if (e.pointerType === "mouse") show(true);
+      if (e.pointerType === "mouse") {
+        clearTimeout(timer);
+        timer = window.setTimeout(() => show(true), 90);
+      }
     },
     { signal },
   );
   dropdown.addEventListener(
     "pointerleave",
-    () => {
+    (event) => {
+      if (event.pointerType !== "mouse") return;
+      clearTimeout(timer);
       timer = window.setTimeout(() => show(false), 180);
     },
     { signal },
@@ -149,7 +153,7 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
     (event) => {
       if (event.key === "Escape") {
         if (menu.classList.contains("open")) mobile(false);
-        if (dropdown.classList.contains("open")) {
+        if (dropdown.classList.contains("open") && dropdown.contains(event.target as Node)) {
           show(false);
           toggle.focus();
         }
@@ -166,6 +170,7 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
       );
       previews.forEach((img, index) => img.classList.toggle("on", index === i));
     }
+    if (i === 0) highlight();
     option.addEventListener("pointerenter", highlight, { signal });
     option.addEventListener("focus", highlight, { signal });
   });
@@ -173,9 +178,14 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
   const rows = all(".ix-r");
   const slides = all(".dock img");
   const bar = get(".ix-hl");
+  let activeRow: HTMLElement | null = null;
   rows.forEach((row, i) => {
     const hover = () => {
       rows.forEach((el) => el.classList.toggle("act", row === el));
+      bar.style.transition = activeRow
+        ? "transform .55s var(--home-expo), height .55s var(--home-expo), opacity .35s ease-out"
+        : "opacity .35s ease-out";
+      activeRow = row;
       bar.style.height = row.offsetHeight + "px";
       bar.style.transform = "translateY(" + row.offsetTop + "px)";
       bar.style.opacity = "1";
@@ -187,13 +197,31 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
       }
       get("[data-dock-n]").textContent = "0" + (i + 1) + " / 05";
     };
-    row.addEventListener("pointerenter", hover, { signal });
+    row.addEventListener(
+      "pointerenter",
+      () => {
+        if (innerWidth > 900) hover();
+      },
+      { signal },
+    );
     row.addEventListener("focus", hover, { signal });
   });
+  window.addEventListener(
+    "resize",
+    () => {
+      if (activeRow) {
+        bar.style.height = activeRow.offsetHeight + "px";
+        bar.style.transform = "translateY(" + activeRow.offsetTop + "px)";
+      }
+    },
+    { signal },
+  );
   for (const event of ["pointerleave", "focusout"])
     get(".ix").addEventListener(
       event,
       () => {
+        activeRow = null;
+        bar.style.transition = "opacity .4s ease-out";
         bar.style.opacity = "0";
         rows.forEach((row) => row.classList.remove("act"));
       },
@@ -229,7 +257,7 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
   get("[data-top]").addEventListener(
     "click",
     () => {
-      if (lenis) lenis.scrollTo(0);
+      if (lenis) lenis.scrollTo(0, { duration: 1.6 });
       else scrollTo(0, 0);
     },
     { signal },
@@ -239,15 +267,13 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
   const cursor = get(".cur");
   const cursorText = get(".cur span");
   document.documentElement.classList.add("has-cur");
-  let x = 0,
-    y = 0,
+  let x = innerWidth / 2,
+    y = innerHeight / 2,
     goalX = 0,
     goalY = 0,
-    frame = 0,
-    lastTime = 0;
-  function follow(time: number) {
-    const fraction = 1 - Math.exp(-(time - lastTime) / 72);
-    lastTime = time;
+    frame = 0;
+  function follow() {
+    const fraction = 0.28;
     x += (goalX - x) * fraction;
     y += (goalY - y) * fraction;
     cursor.style.transform = "translate3d(" + x + "px," + y + "px,0)";
@@ -278,7 +304,6 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
       goalY = event.clientY;
       cursor.classList.add("on");
       if (!frame) {
-        lastTime = performance.now();
         frame = requestAnimationFrame(follow);
       }
     },
@@ -299,57 +324,41 @@ export function controls(signal: AbortSignal, reduced: boolean, lenis?: Lenis) {
       const bounds = get(".trail").getBoundingClientRect();
       const x = event.clientX - bounds.left,
         y = event.clientY - bounds.top;
-      if (Math.hypot(x - lastX, y - lastY) < 90) return;
+      if (Math.hypot(x - lastX, y - lastY) < 110) return;
       const img = photos[count++ % photos.length];
       img.style.zIndex = String(count);
       img.style.left = x + "px";
       img.style.top = y + "px";
       img.getAnimations().forEach((animation) => animation.cancel());
+      const angle = " rotate(" + (Math.random() * 16 - 8) + "deg)";
+      const centre = "translate(-50%,-50%)" + angle;
       img.animate(
         [
-          { opacity: 0, transform: "translate(-50%,-50%) scale(.6)" },
           {
             opacity: 1,
-            transform: "translate(-50%,-50%) scale(1)",
-            offset: 0.23,
+            transform: centre + " scale(.6)",
+            easing: getComputedStyle(img)
+              .getPropertyValue("--home-expo")
+              .trim(),
           },
-          { opacity: 1, transform: "translate(-50%,-54%)", offset: 0.55 },
-          { opacity: 0, transform: "translate(-50%,-85%) scale(.7)" },
+          { opacity: 1, transform: centre + " scale(1)", offset: 0.4 },
+          {
+            opacity: 1,
+            transform: centre + " scale(1)",
+            offset: 0.44,
+            easing: "cubic-bezier(.333,0,.667,0)",
+          },
+          {
+            opacity: 0,
+            transform:
+              "translate(-50%,calc(-50% + 40px))" + angle + " scale(.85)",
+          },
         ],
-        { duration: 1050 },
+        1250,
       );
       lastX = x;
       lastY = y;
     },
-    { signal },
-  );
-  const letters = all(".fwc");
-  const word = get(".ft-word");
-  word.addEventListener(
-    "pointermove",
-    (event) => {
-      const bounds = word.getBoundingClientRect();
-      const position = Math.min(
-        1380,
-        Math.max(10, 7 + ((event.clientX - bounds.left) * 1377) / bounds.width),
-      );
-      const right = Math.max(
-        1,
-        wordWeights.findIndex((row) => row[0] >= position),
-      );
-      const a = wordWeights[right - 1],
-        b = wordWeights[right];
-      const fraction = (position - a[0]) / (b[0] - a[0]);
-      letters.forEach((letter, index) => {
-        const weight = a[index + 1] * (1 - fraction) + b[index + 1] * fraction;
-        letter.style.setProperty("--w", weight.toFixed(1));
-      });
-    },
-    { signal },
-  );
-  word.addEventListener(
-    "pointerleave",
-    () => letters.forEach((letter) => letter.style.removeProperty("--w")),
     { signal },
   );
 }
